@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Самоучитель корейского языка (для русскоязычных)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --panel-2: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #22d3ee;
+      --good: #22c55e;
+      --bad: #ef4444;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+      background: linear-gradient(120deg, #0b1228, #1b2b4b 40%, #122334);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    header {
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid #374151;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h1, h2, h3 { line-height: 1.25; }
+    h1 { margin-top: 0; font-size: 2rem; }
+    .subtitle { color: var(--muted); }
+    nav {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    nav a {
+      color: #d1fae5;
+      text-decoration: none;
+      font-size: 0.95rem;
+      border: 1px solid #14532d;
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: rgba(20,83,45,.2);
+    }
+    section {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid #374151;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card {
+      background: var(--panel-2);
+      border: 1px solid #4b5563;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: .95rem;
+    }
+    th, td {
+      border: 1px solid #374151;
+      padding: 8px;
+      vertical-align: top;
+    }
+    th { background: #111827; }
+    .korean { font-size: 1.15rem; font-weight: 600; }
+    .muted { color: var(--muted); }
+    .task {
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+      margin: 10px 0;
+    }
+    input, textarea, button, select {
+      width: 100%;
+      border: 1px solid #4b5563;
+      background: #0b1220;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 9px;
+      font-size: .98rem;
+      margin-top: 6px;
+    }
+    button {
+      cursor: pointer;
+      background: linear-gradient(120deg, #155e75, #0e7490);
+      border: 0;
+      font-weight: 600;
+    }
+    button.secondary {
+      background: #334155;
+    }
+    .result {
+      margin-top: 8px;
+      font-weight: 600;
+    }
+    .good { color: var(--good); }
+    .bad { color: var(--bad); }
+    .warn { color: var(--warn); }
+    .small { font-size: .88rem; }
+    .progress {
+      display: inline-block;
+      background: #1f2937;
+      border: 1px solid #4b5563;
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-top: 6px;
+      font-size: .88rem;
+      color: #bfdbfe;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 12px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Самоучитель корейского языка с нуля</h1>
+    <p class="subtitle">
+      Практический курс для русскоязычных: теория по основным темам, упражнения, мини-тесты,
+      план обучения и тренажёр произношения (прослушивание + проверка через микрофон).
+    </p>
+    <div class="progress">Рекомендация: 45–60 минут в день, 5–6 дней в неделю.</div>
+    <nav>
+      <a href="#plan">План</a>
+      <a href="#phonetics">Хангыль и фонетика</a>
+      <a href="#grammar">Грамматика</a>
+      <a href="#vocab">Лексика</a>
+      <a href="#tests">Тесты</a>
+      <a href="#tasks">Задачи</a>
+      <a href="#pronunciation">Произношение</a>
+    </nav>
+  </header>
+
+  <section id="plan">
+    <h2>1) Дорожная карта обучения (0 → A2/B1)</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Этап 1: База (2–3 недели)</h3>
+        <ul>
+          <li>Хангыль: чтение/письмо за 3–7 дней.</li>
+          <li>Базовый порядок слов: SOV.</li>
+          <li>Частицы: 은/는, 이/가, 을/를, 에/에서.</li>
+          <li>Вежливый стиль 해요.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Этап 2: Коммуникация (4–6 недель)</h3>
+        <ul>
+          <li>Настоящее/прошедшее/будущее время.</li>
+          <li>Отрицание: 안, 못, -지 않다.</li>
+          <li>Связки: 그리고, 그런데, 그래서.</li>
+          <li>1000–1500 слов.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Этап 3: Грамматика уровня A2+</h3>
+        <ul>
+          <li>-고 싶다, -(으)려고 하다, -(으)면.</li>
+          <li>Причина и цель: -아/어서, -(으)니까.</li>
+          <li>Опыт: -(으)ㄴ 적이 있다.</li>
+          <li>Уважительная речь и счетные слова.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ежедневный цикл</h3>
+        <ol>
+          <li>10 мин чтение/фонетика</li>
+          <li>15 мин грамматика</li>
+          <li>15 мин лексика</li>
+          <li>10 мин аудирование + произношение</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="phonetics">
+    <h2>2) Хангыль и фонетика</h2>
+    <p>Корейский алфавит (한글) состоит из букв, объединяемых в слоги. Один блок = один слог: <span class="korean">한</span>, <span class="korean">국</span>, <span class="korean">어</span>.</p>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Гласные (основные)</h3>
+        <table>
+          <tr><th>Буква</th><th>Пример</th><th>Приближённо</th></tr>
+          <tr><td>ㅏ</td><td>가</td><td>«а»</td></tr>
+          <tr><td>ㅓ</td><td>거</td><td>между «о/а»</td></tr>
+          <tr><td>ㅗ</td><td>고</td><td>«о»</td></tr>
+          <tr><td>ㅜ</td><td>구</td><td>«у»</td></tr>
+          <tr><td>ㅡ</td><td>그</td><td>неогублённое «ы/у»</td></tr>
+          <tr><td>ㅣ</td><td>기</td><td>«и»</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Согласные (база)</h3>
+        <table>
+          <tr><th>Буква</th><th>Позиция</th><th>Пример</th></tr>
+          <tr><td>ㄱ</td><td>k/g</td><td>가방</td></tr>
+          <tr><td>ㄴ</td><td>n</td><td>나무</td></tr>
+          <tr><td>ㄷ</td><td>t/d</td><td>다리</td></tr>
+          <tr><td>ㄹ</td><td>r/l</td><td>라면</td></tr>
+          <tr><td>ㅁ</td><td>m</td><td>마음</td></tr>
+          <tr><td>ㅂ</td><td>p/b</td><td>바다</td></tr>
+          <tr><td>ㅅ</td><td>s</td><td>사과</td></tr>
+          <tr><td>ㅇ</td><td>нг/нулевой в начале</td><td>아기, 강</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Ключевые фонетические правила</h3>
+      <ul>
+        <li>Патчим (받침): конечная согласная слога влияет на чтение следующего слога.</li>
+        <li>Оглушение и ассимиляция: 한국말 ≈ [한궁말].</li>
+        <li>Связка слогов: 국어 → [구거] (в речи).</li>
+        <li>Тройка напряжения: ㄱ/ㄲ/ㅋ, ㄷ/ㄸ/ㅌ, ㅂ/ㅃ/ㅍ.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="grammar">
+    <h2>3) Грамматика: вся базовая теория по темам</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Порядок слов</h3>
+        <p>Базовый порядок: <strong>Подлежащее + Дополнение + Сказуемое</strong>.</p>
+        <p class="korean">저는 한국어를 공부해요.</p>
+        <p class="muted">Я корейский язык изучаю.</p>
+      </div>
+      <div class="card">
+        <h3>Частицы</h3>
+        <ul>
+          <li><span class="korean">은/는</span> — тема.</li>
+          <li><span class="korean">이/가</span> — подлежащее (новая/важная инф.).</li>
+          <li><span class="korean">을/를</span> — прямое дополнение.</li>
+          <li><span class="korean">에</span> — куда/когда, <span class="korean">에서</span> — где действие.</li>
+          <li><span class="korean">의</span> — принадлежность.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Времена и стили</h3>
+        <ul>
+          <li>Настоящее: 먹어요, 가요.</li>
+          <li>Прошедшее: 먹었어요, 갔어요.</li>
+          <li>Будущее/намерение: 먹을 거예요, 갈 거예요.</li>
+          <li>Официальный стиль: 합니다 / 해요 / 해.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Отрицание и модальность</h3>
+        <ul>
+          <li><span class="korean">안 가요</span> — не иду.</li>
+          <li><span class="korean">못 가요</span> — не могу пойти.</li>
+          <li><span class="korean">가지 않아요</span> — формальное отрицание.</li>
+          <li><span class="korean">-고 싶어요</span> — хочу.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Связь предложений</h3>
+        <ul>
+          <li><span class="korean">-고</span> — и/а также.</li>
+          <li><span class="korean">-아서/어서</span> — потому что/и затем.</li>
+          <li><span class="korean">-(으)면</span> — если.</li>
+          <li><span class="korean">-(으)니까</span> — потому что (обоснование).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Вопросы и вежливость</h3>
+        <ul>
+          <li>Вопрос часто формируется интонацией: 가요?</li>
+          <li>Вопросительные слова: 뭐, 어디, 언제, 왜, 어떻게, 누구.</li>
+          <li>Уважительная форма: 드시다, 계시다, -시-.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="vocab">
+    <h2>4) Лексика по темам (базовый минимум)</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Приветствие и быт</h3>
+        <ul>
+          <li>안녕하세요 — здравствуйте</li>
+          <li>감사합니다 — спасибо</li>
+          <li>죄송합니다 — извините</li>
+          <li>괜찮아요 — всё в порядке</li>
+          <li>물, 밥, 집, 학교, 회사</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Глаголы частотные</h3>
+        <ul>
+          <li>하다 (делать), 가다 (идти), 오다 (приходить)</li>
+          <li>먹다 (есть), 마시다 (пить), 보다 (смотреть)</li>
+          <li>좋아하다 (любить), 배우다 (учить), 공부하다 (учиться)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Время и числа</h3>
+        <ul>
+          <li>Дни: 월요일 ... 일요일</li>
+          <li>Время: 시, 분, 지금, 오늘, 내일, 어제</li>
+          <li>Счёт: 하나/둘/셋... и 일/이/삼...</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Путешествие и транспорт</h3>
+        <ul>
+          <li>지하철 (метро), 버스 (автобус), 역 (станция)</li>
+          <li>표 (билет), 길 (дорога), 공항 (аэропорт)</li>
+          <li>왼쪽/오른쪽/앞/뒤</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="tests">
+    <h2>5) Мини-тест (автопроверка)</h2>
+    <div class="card">
+      <p><strong>1.</strong> Выберите правильную частицу: 저는 커피___ 마셔요.</p>
+      <select id="q1"><option value="">--выберите--</option><option>이/가</option><option>을/를</option><option>에/에서</option></select>
+
+      <p><strong>2.</strong> Переведите: «Я хочу изучать корейский» (вариант на 해요-стиле).</p>
+      <input id="q2" placeholder="Например: ..." />
+
+      <p><strong>3.</strong> Что означает <span class="korean">못 가요</span>?</p>
+      <select id="q3"><option value="">--выберите--</option><option>Не иду (по желанию)</option><option>Не могу пойти</option><option>Пойду позже</option></select>
+
+      <button id="checkQuiz">Проверить тест</button>
+      <div id="quizResult" class="result"></div>
+    </div>
+  </section>
+
+  <section id="tasks">
+    <h2>6) Практические задачи</h2>
+    <div class="task"><strong>Задача A:</strong> Напишите 5 предложений о вашем дне, используя 오늘, -고, -아요/어요.</div>
+    <div class="task"><strong>Задача B:</strong> Составьте диалог «в кафе» (8 реплик): приветствие, заказ, уточнение, благодарность.</div>
+    <div class="task"><strong>Задача C:</strong> Переведите на корейский:
+      <ol>
+        <li>Я сегодня иду в школу.</li>
+        <li>Потому что идёт дождь, я не выхожу.</li>
+        <li>Если будет время, я посмотрю фильм.</li>
+      </ol>
+    </div>
+    <div class="task"><strong>Задача D (аудирование):</strong> Возьмите 30–60 сек корейской речи, выпишите знакомые слова, перескажите по-русски и по-корейски 2–3 фразами.</div>
+  </section>
+
+  <section id="pronunciation">
+    <h2>7) Тренажёр произношения: прослушать + проверить</h2>
+    <p class="small muted">
+      Работает в современных браузерах. Для проверки нужен доступ к микрофону и поддержка Web Speech API.
+      Точность распознавания зависит от устройства, шума и браузера.
+    </p>
+    <div class="grid grid-2">
+      <div class="card">
+        <label for="targetText">Фраза для тренировки (корейский):</label>
+        <input id="targetText" value="안녕하세요. 저는 러시아에서 왔어요." />
+
+        <button id="speakBtn">🔊 Слушать правильное произношение</button>
+        <button id="startRecBtn" class="secondary">🎤 Начать проверку произношения</button>
+        <button id="stopRecBtn" class="secondary">⏹ Остановить запись</button>
+
+        <div id="speechStatus" class="result"></div>
+      </div>
+      <div class="card">
+        <h3>Результат сравнения</h3>
+        <p><strong>Эталон:</strong> <span id="targetView" class="korean"></span></p>
+        <p><strong>Распознано:</strong> <span id="recognizedView"></span></p>
+        <p><strong>Похожесть:</strong> <span id="scoreView">0%</span></p>
+        <p id="scoreHint" class="small muted">70%+ — хорошо, 85%+ — очень хорошо.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Сделано как единый самоучитель: теория + практика + проверка произношения.
+  </footer>
+</div>
+
+<script>
+  const q1 = document.getElementById('q1');
+  const q2 = document.getElementById('q2');
+  const q3 = document.getElementById('q3');
+  const quizResult = document.getElementById('quizResult');
+
+  document.getElementById('checkQuiz').addEventListener('click', () => {
+    let score = 0;
+    if (q1.value === '을/를') score++;
+
+    const answer2 = q2.value.trim().replace(/\s+/g, '');
+    const valid2 = ['저는한국어를공부하고싶어요.', '저는한국어를배우고싶어요.', '한국어를공부하고싶어요.', '한국어를배우고싶어요.'];
+    if (valid2.includes(answer2)) score++;
+
+    if (q3.value === 'Не могу пойти') score++;
+
+    const total = 3;
+    const percent = Math.round((score / total) * 100);
+    quizResult.textContent = `Ваш результат: ${score}/${total} (${percent}%)`;
+    quizResult.className = 'result ' + (score >= 2 ? 'good' : 'warn');
+  });
+
+  const targetText = document.getElementById('targetText');
+  const targetView = document.getElementById('targetView');
+  const recognizedView = document.getElementById('recognizedView');
+  const scoreView = document.getElementById('scoreView');
+  const speechStatus = document.getElementById('speechStatus');
+  const scoreHint = document.getElementById('scoreHint');
+
+  function normalize(s) {
+    return (s || '').toLowerCase().replace(/[\s.,!?;:\-]/g, '');
+  }
+
+  function levenshtein(a, b) {
+    const dp = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+    for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+    for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+
+    for (let i = 1; i <= a.length; i++) {
+      for (let j = 1; j <= b.length; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        dp[i][j] = Math.min(
+          dp[i - 1][j] + 1,
+          dp[i][j - 1] + 1,
+          dp[i - 1][j - 1] + cost
+        );
+      }
+    }
+    return dp[a.length][b.length];
+  }
+
+  function updateTargetView() {
+    targetView.textContent = targetText.value.trim();
+  }
+  updateTargetView();
+  targetText.addEventListener('input', updateTargetView);
+
+  document.getElementById('speakBtn').addEventListener('click', () => {
+    const text = targetText.value.trim();
+    if (!text) return;
+
+    if (!('speechSynthesis' in window)) {
+      speechStatus.textContent = 'Синтез речи не поддерживается в этом браузере.';
+      speechStatus.className = 'result warn';
+      return;
+    }
+
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'ko-KR';
+    utter.rate = 0.9;
+    utter.pitch = 1;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utter);
+    speechStatus.textContent = 'Воспроизведение эталонного произношения...';
+    speechStatus.className = 'result good';
+  });
+
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recognition;
+
+  if (Recognition) {
+    recognition = new Recognition();
+    recognition.lang = 'ko-KR';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+      speechStatus.textContent = 'Слушаю... Произнесите фразу.';
+      speechStatus.className = 'result good';
+    };
+
+    recognition.onresult = (event) => {
+      const transcript = event.results[0][0].transcript || '';
+      recognizedView.textContent = transcript;
+
+      const src = normalize(targetText.value);
+      const rec = normalize(transcript);
+      const maxLen = Math.max(src.length, rec.length, 1);
+      const dist = levenshtein(src, rec);
+      const score = Math.max(0, Math.round((1 - dist / maxLen) * 100));
+
+      scoreView.textContent = score + '%';
+
+      if (score >= 85) {
+        scoreHint.textContent = 'Отлично! Произношение очень близко к эталону.';
+        scoreHint.className = 'small good';
+      } else if (score >= 70) {
+        scoreHint.textContent = 'Хорошо! Повторите ещё 2–3 раза для закрепления.';
+        scoreHint.className = 'small good';
+      } else {
+        scoreHint.textContent = 'Пока есть расхождения. Слушайте эталон медленно и повторяйте по слогам.';
+        scoreHint.className = 'small bad';
+      }
+
+      speechStatus.textContent = 'Проверка завершена.';
+      speechStatus.className = 'result';
+    };
+
+    recognition.onerror = (event) => {
+      speechStatus.textContent = 'Ошибка распознавания: ' + event.error;
+      speechStatus.className = 'result bad';
+    };
+  }
+
+  document.getElementById('startRecBtn').addEventListener('click', () => {
+    if (!recognition) {
+      speechStatus.textContent = 'Распознавание речи не поддерживается в этом браузере.';
+      speechStatus.className = 'result warn';
+      return;
+    }
+    recognition.start();
+  });
+
+  document.getElementById('stopRecBtn').addEventListener('click', () => {
+    if (recognition) recognition.stop();
+    speechStatus.textContent = 'Запись остановлена.';
+    speechStatus.className = 'result';
+  });
+</script>
+</body>
+</html>
