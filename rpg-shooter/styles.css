@@ -1,0 +1,120 @@
+:root {
+  color-scheme: dark;
+  --bg: #070a10;
+  --panel: #111827;
+  --accent: #67e8f9;
+  --good: #4ade80;
+  --danger: #fb7185;
+  --text: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: radial-gradient(circle at 30% 10%, #0f172a 0, var(--bg) 50%);
+  color: var(--text);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 100vh;
+}
+
+.hud {
+  padding: 16px;
+  background: #030712cc;
+  backdrop-filter: blur(4px);
+  border-right: 1px solid #1f2937;
+}
+
+h1 {
+  margin-top: 0;
+  color: var(--accent);
+}
+
+.stats,
+.panel {
+  margin-bottom: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid #1f2937;
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  border: 0;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  background: #374151;
+}
+
+.arena-wrapper {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+#arena {
+  border: 1px solid #334155;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px #0000007a;
+  max-width: calc(100vw - 360px);
+  height: auto;
+}
+
+#floatingText {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.float {
+  position: absolute;
+  color: var(--good);
+  font-size: 14px;
+  animation: rise 800ms ease forwards;
+}
+
+.float.crit {
+  color: #f59e0b;
+  font-weight: 700;
+}
+
+.float.damage {
+  color: var(--danger);
+}
+
+@keyframes rise {
+  from {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -24px);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeoStorm FPS RPG</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="hud">
+        <h1>NeoStorm FPS</h1>
+        <div class="stats">
+          <div>HP: <span id="hp">0</span> / <span id="maxHp">0</span></div>
+          <div>Уровень: <span id="level">1</span></div>
+          <div>XP: <span id="xp">0</span> / <span id="xpNeed">0</span></div>
+          <div>Очки навыков: <span id="skillPoints">0</span></div>
+          <div>Кредиты: <span id="credits">0</span></div>
+          <div>Оружие: <span id="weaponName">-</span></div>
+          <div>Урон: <span id="damage">0</span></div>
+          <div>Скорострельность: <span id="fireRate">0</span> /с</div>
+          <div>Крит шанс: <span id="critChance">0</span>%</div>
+          <div>Волна: <span id="wave">1</span></div>
+        </div>
+
+        <div class="panel">
+          <h2>Прокачка персонажа</h2>
+          <button data-upgrade="vitality">+ HP</button>
+          <button data-upgrade="damage">+ Урон</button>
+          <button data-upgrade="agility">+ Скорость</button>
+          <button data-upgrade="critical">+ Крит шанс</button>
+        </div>
+
+        <div class="panel">
+          <h2>Прокачка оружия</h2>
+          <button id="upgradeWeapon">Улучшить оружие (100 кредитов)</button>
+          <button id="rerollWeapon">Сменить оружие (70 кредитов)</button>
+        </div>
+
+        <div class="panel controls">
+          <h2>Управление (FPS)</h2>
+          <p>WASD — движение</p>
+          <p>Мышь — поворот камеры</p>
+          <p>ЛКМ — стрельба</p>
+          <p>Shift — рывок</p>
+          <button id="lockMouse">Захватить мышь</button>
+        </div>
+      </section>
+
+      <section class="arena-wrapper">
+        <canvas id="arena" width="1080" height="600"></canvas>
+        <div id="floatingText"></div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
