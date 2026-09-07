@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Железный Усатый — 2D Twitch Avatar</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="stage" aria-label="Превью 2D модели">
+      <div class="backdrop"></div>
+      <div class="status"><span class="status-dot"></span><span id="trackingStatus">Ручной режим</span></div>
+      <div class="avatar-wrap" id="avatarWrap" aria-label="2D модель Железный Усатый">
+        <svg id="avatar" viewBox="0 0 800 1000" role="img" aria-labelledby="avatarTitle">
+          <title id="avatarTitle">Суровый лысый ведущий с усами в чёрном костюме</title>
+          <defs>
+            <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9a674"/><stop offset=".52" stop-color="#bb7e4d"/><stop offset="1" stop-color="#814522"/></linearGradient>
+            <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2a2c35"/><stop offset=".5" stop-color="#101117"/><stop offset="1" stop-color="#06070b"/></linearGradient>
+            <filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".62"/></filter>
+          </defs>
+          <g id="body" filter="url(#shadow)">
+            <path class="outline suit" d="M143 1000 165 738Q185 659 286 634h228q101 25 121 104l22 262Z"/>
+            <path class="shirt" d="M337 657h126l48 343H289Z"/>
+            <path class="lapel" d="m276 648 93 104-86 137-68-114q10-89 61-127Zm248 0-93 104 86 137 68-114q-10-89-61-127Z"/>
+            <path class="neck outline skin" d="M332 563h136v117q-68 53-136 0Z"/>
+          </g>
+          <g id="headRig">
+            <path id="earLeft" class="outline skin" d="M195 356q-61 9-45 97t65 48l16-124Z"/>
+            <path id="earRight" class="outline skin" d="M605 356q61 9 45 97t-65 48l-16-124Z"/>
+            <path id="head" class="outline skin" d="M202 287q9-190 198-202 189 12 198 202l-17 197q-27 130-181 157-154-27-181-157Z"/>
+            <path class="scalp-line" d="M250 275q35-137 150-145 114 8 150 145"/>
+            <g id="brows">
+              <path id="browLeft" class="brow" d="M250 320q62-40 113-2l-7 25q-56-23-101 4Z"/>
+              <path id="browRight" class="brow" d="M550 320q-62-40-113-2l7 25q56-23 101 4Z"/>
+            </g>
+            <g id="eyes">
+              <path class="eye-white" d="M250 364q48-38 106 0-44 49-106 0Z"/>
+              <circle id="pupilLeft" class="pupil" cx="307" cy="365" r="16"/>
+              <path class="eye-white" d="M550 364q-48-38-106 0 44 49 106 0Z"/>
+              <circle id="pupilRight" class="pupil" cx="493" cy="365" r="16"/>
+              <path id="lidLeft" class="lid skin" d="M245 349q55-54 117 0l-6 20q-54-33-105 0Z"/>
+              <path id="lidRight" class="lid skin" d="M555 349q-55-54-117 0l6 20q54-33 105 0Z"/>
+            </g>
+            <path class="nose outline" d="m401 374 35 109-35 29-37-29Z"/>
+            <g id="moustache">
+              <path class="moustache" d="M397 495q-54-47-130-21-41 14-83 52 26-7 63-2-38 17-59 46 60-30 115-22 61 8 94-23Z"/>
+              <path class="moustache" d="M403 495q54-47 130-21 41 14 83 52-26-7-63-2 38 17 59 46-60-30-115-22-61 8-94-23Z"/>
+              <path class="moustache-shine" d="M282 499q58-22 104 16M518 499q-58-22-104 16"/>
+            </g>
+            <path class="beard" d="M322 561q78 38 156 0-21 67-78 78-57-11-78-78Z"/>
+            <g id="mouthRig">
+              <path id="mouth" class="mouth" d="M349 569q51 17 102 0-51 41-102 0Z"/>
+              <path id="tongue" class="tongue" d="M366 581q34 12 68 0-34 21-68 0Z"/>
+            </g>
+            <path class="scar" d="m477 269 18 27m-25-18 13 34"/>
+            <path class="cheek-line" d="m246 455 43 17m265-17-43 17"/>
+          </g>
+        </svg>
+      </div>
+      <div class="gesture-hint">1–5: эмоции · Space: речь · T: трекинг · R: сброс</div>
+    </section>
+    <aside class="panel">
+      <p class="eyebrow">TWITCH 2D AVATAR</p><h1>Железный<br><em>Усатый</em></h1>
+      <p class="intro">Готовая браузерная 2D-модель: мышь/клавиатура для репетиции и микрофонный lip-sync после включения камеры для стрима.</p>
+      <div class="controls">
+        <button data-expression="neutral" class="active">1 Нейтральный</button><button data-expression="angry">2 Гнев</button>
+        <button data-expression="happy">3 Улыбка</button><button data-expression="surprised">4 Удивление</button><button data-expression="sleepy">5 Скепсис</button>
+      </div>
+      <button id="speechButton" class="primary">▶ Проверить речь</button>
+      <button id="trackingButton" class="secondary">◉ Включить камеру</button>
+      <p class="privacy">Камера обрабатывается локально в браузере. Видео не отображается в сцене.</p>
+      <video id="webcam" playsinline muted></video>
+    </aside>
+  </main>
+  <script type="module" src="./src/avatar.js"></script>
+</body>
+</html>
